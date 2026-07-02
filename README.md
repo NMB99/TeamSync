@@ -9,6 +9,8 @@ A production-ready REST API backend for IT teams to automate daily standups, man
 ![Tests](https://img.shields.io/badge/Tests-44%20passing-success?style=flat-square)
 ![Java CI](https://github.com/NMB99/TeamSync/actions/workflows/ci.yml/badge.svg)
 
+**First portfolio project - see [LeaveSync](https://github.com/NMB99/LeaveSync) for the second, larger one.** LeaveSync builds on what TeamSync started: multi-role approval workflows, Redis caching, scheduled jobs, and full audit logging.
+
 ---
 
 ## Live Demo
