@@ -18,10 +18,13 @@ A production-ready REST API backend for IT teams to automate daily standups, man
 **Swagger UI:** [Live API Docs](https://teamsync-r1wy.onrender.com/swagger-ui.html)
 
 > Use the Swagger UI to explore and test all endpoints interactively.  
-> Visitor credentials (TEAM_LEAD): `visitor@teamsync.com` / `Visitor@1234`  
+
+** Visitor credentials (TEAM_LEAD):**
+- Email: `visitor@teamsync.com`
+- Password: `Visitor@1234`  
 > Login via `POST /api/auth/login`, click **Authorize**, paste the token.
->
-> Free-tier hosting spins down after 15 minutes of inactivity — the first request may take 30-45s while it wakes up.
+> 
+> Free-tier hosting spins down after 15 minutes of inactivity - the first request may take 30-45s while it wakes up.
 
 ---
 
@@ -33,18 +36,19 @@ TeamSync eliminates manual standup coordination in IT teams. Team members submit
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Language | Java 17 |
-| Framework | Spring Boot 3.x |
-| Security | Spring Security, JWT (JJWT) |
-| Persistence | Spring Data JPA, Hibernate |
-| Database | PostgreSQL |
-| Validation | Jakarta Validation |
-| Testing | JUnit 5, Mockito |
-| Documentation | Swagger UI (springdoc-openapi) |
-| Build Tool | Maven |
-| Deployment | Render (app), Neon (PostgreSQL) |
+| Layer         | Technology                                |
+|---------------|-------------------------------------------|
+| Language      | Java 17                                   |
+| Framework     | Spring Boot 3.x                           |
+| Security      | Spring Security, JWT (JJWT)               |
+| Persistence   | Spring Data JPA, Hibernate                |
+| Database      | PostgreSQL                                |
+| Validation    | Jakarta Validation                        |
+| Testing       | JUnit 5, Mockito                          |
+| Documentation | Swagger UI (springdoc-openapi)            |
+| Build Tool    | Maven                                     |
+| Deployment    | Render (app), Neon (PostgreSQL)           |
+| CI/CD         | GitHub Actions (test gated Render deploy) |
 
 ---
 
@@ -97,57 +101,57 @@ Security: JWT Auth Filter intercepts every request
 
 ## Role Permissions
 
-| Action              | TEAM_MEMBER | TEAM_LEAD   | MANAGER | ADMIN |
-|---------------------|--|-------------|---|---|
-| Submit standup      | ✅ own only | ✅ own only  | ✅ own only | ❌ |
-| View standups       | ✅ own only | ✅ team only | ✅ team only | ❌ |
-| View teams          | ✅ own team | ✅ own team  | ✅ all teams | ❌ |
-| View all users      | ❌ | ✅ own team  | ✅ all users | ✅ all |
-| View user by ID     | ✅ | ✅           | ✅ | ✅ |
-| Create/manage users | ❌ | ❌           | ❌ | ✅ |
-| Create/manage teams | ❌ | ❌           | ✅ | ❌ |
-| View reports        | ❌ | ✅ own team  | ✅ own team | ❌ |
+| Action              | TEAM_MEMBER   | TEAM_LEAD    | MANAGER     | ADMIN  |
+|---------------------|---------------|--------------|-------------|--------|
+| Submit standup      | ✅ own only    | ✅ own only   | ✅ own only  | ❌      |
+| View standups       | ✅ own only    | ✅ team only  | ✅ team only | ❌      |
+| View teams          | ✅ own team    | ✅ own team   | ✅ all teams | ❌      |
+| View all users      | ❌             | ✅ own team   | ✅ all users | ✅ all  |
+| View user by ID     | ✅             | ✅            | ✅           | ✅      |
+| Create/manage users | ❌             | ❌            | ❌           | ✅      |
+| Create/manage teams | ❌             | ❌            | ✅           | ❌      |
+| View reports        | ❌             | ✅ own team   | ✅ own team  | ❌      |
 
 ---
 
 ## API Endpoints
 
 ### Auth
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/auth/login` | Login and receive JWT token | Public |
+| Method  | Endpoint          | Description                 | Access   |
+|---------|-------------------|-----------------------------|----------|
+| POST    | `/api/auth/login` | Login and receive JWT token | Public   |
 
 ### Users
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/users` | Create user | ADMIN |
-| GET | `/api/users` | Get all users | ADMIN, MANAGER, TEAM_LEAD |
-| GET | `/api/users/{id}` | Get user by ID | Authenticated |
-| PATCH | `/api/users/{id}` | Update user | ADMIN |
-| DELETE | `/api/users/{id}` | Delete user | ADMIN |
+| Method   | Endpoint          | Description    | Access                    |
+|----------|-------------------|----------------|---------------------------|
+| POST     | `/api/users`      | Create user    | ADMIN                     |
+| GET      | `/api/users`      | Get all users  | ADMIN, MANAGER, TEAM_LEAD |
+| GET      | `/api/users/{id}` | Get user by ID | Authenticated             |
+| PATCH    | `/api/users/{id}` | Update user    | ADMIN                     |
+| DELETE   | `/api/users/{id}` | Delete user    | ADMIN                     |
 
 ### Teams
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/teams` | Create team | MANAGER |
-| GET | `/api/teams` | Get teams | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| GET | `/api/teams/{id}` | Get team by ID | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| PATCH | `/api/teams/{id}` | Update team | MANAGER |
-| DELETE | `/api/teams/{id}` | Delete team | MANAGER |
+| Method   | Endpoint          | Description    | Access                          |
+|----------|-------------------|----------------|---------------------------------|
+| POST     | `/api/teams`      | Create team    | MANAGER                         |
+| GET      | `/api/teams`      | Get teams      | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| GET      | `/api/teams/{id}` | Get team by ID | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| PATCH    | `/api/teams/{id}` | Update team    | MANAGER                         |
+| DELETE   | `/api/teams/{id}` | Delete team    | MANAGER                         |
 
 ### Standups
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| POST | `/api/standups` | Submit standup | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| GET | `/api/standups` | Get standups | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| GET | `/api/standups/{id}` | Get standup by ID | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| PATCH | `/api/standups/{id}` | Update standup | MANAGER, TEAM_LEAD, TEAM_MEMBER |
-| DELETE | `/api/standups/{id}` | Delete standup | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| Method | Endpoint             | Description       | Access                          |
+|--------|----------------------|-------------------|---------------------------------|
+| POST   | `/api/standups`      | Submit standup    | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| GET    | `/api/standups`      | Get standups      | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| GET    | `/api/standups/{id}` | Get standup by ID | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| PATCH  | `/api/standups/{id}` | Update standup    | MANAGER, TEAM_LEAD, TEAM_MEMBER |
+| DELETE | `/api/standups/{id}` | Delete standup    | MANAGER, TEAM_LEAD, TEAM_MEMBER |
 
 ### Reports
-| Method | Endpoint | Description | Access |
-|---|---|---|---|
-| GET | `/api/reports` | Get team standup report | MANAGER, TEAM_LEAD |
+| Method  | Endpoint       | Description             | Access             |
+|---------|----------------|-------------------------|--------------------|
+| GET     | `/api/reports` | Get team standup report | MANAGER, TEAM_LEAD |
 
 > Query params: `teamId` (required), `startDate` (optional), `endDate` (optional)  
 > Example: `/api/reports?teamId=1&startDate=2026-04-01&endDate=2026-04-30`
@@ -172,29 +176,26 @@ cd TeamSync
 
 **2. Create a `.env` file in the project root**
 ```env
-SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/teamsync
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/teamsync
 DB_USER=your_db_user
 DB_PASSWORD=your_db_password
 POSTGRES_DB=teamsync
 JWT_SECRET=your_secret_min_64_chars
 JWT_EXPIRATION=86400000
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+DEPLOYED_URL=your_url_here
 ```
 
-**3. Run with Docker**
+**3. Start Postgres**
 ```bash
-docker compose up --build
+docker compose up -d
 ```
 
----
-
-**Or run without Docker**
-
-1. Install PostgreSQL locally and create a database named `teamsync`
-2. Add environment variables to your IDE run configuration
-3. Run:
+**4. Run the app**
 ```bash
 mvn spring-boot:run
 ```
+---
 
 API will be available at `http://localhost:8080`  
 Swagger UI will be available at `http://localhost:8080/swagger-ui.html`
@@ -207,14 +208,14 @@ Swagger UI will be available at `http://localhost:8080/swagger-ui.html`
 mvn test
 ```
 
-44 unit tests covering UserService, TeamService and StandupService — including happy path, exception handling, and role-based access scenarios.
+44 unit tests covering UserService, TeamService and StandupService - including happy path, exception handling, and role-based access scenarios.
 
 ---
 
 ## Project Structure
 
 ```
-src/main/java/com/teamsync/teamsync/
+src/main/java/com/teamsync/
 ├── config/          # Security and OpenAPI configuration
 ├── controller/      # REST controllers
 ├── dto/             # Request and response DTOs
@@ -231,7 +232,6 @@ src/main/java/com/teamsync/teamsync/
 
 ## Upcoming Features
 
-- [ ] CD pipeline — Render deploy gated on GitHub Actions CI passing, matching LeaveSync's setup
 - [ ] Scheduled daily email reports (7pm) to TEAM_LEAD and MANAGER
 - [ ] PDF report generation
 
