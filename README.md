@@ -15,11 +15,13 @@ A production-ready REST API backend for IT teams to automate daily standups, man
 
 ## Live Demo
 
-**Swagger UI:** [Live API Docs](https://teamsync-api.up.railway.app/swagger-ui.html)
+**Swagger UI:** [Live API Docs](https://teamsync-r1wy.onrender.com/swagger-ui.html)
 
 > Use the Swagger UI to explore and test all endpoints interactively.  
 > Visitor credentials (TEAM_LEAD): `visitor@teamsync.com` / `Visitor@1234`  
 > Login via `POST /api/auth/login`, click **Authorize**, paste the token.
+>
+> Free-tier hosting spins down after 15 minutes of inactivity — the first request may take 30-45s while it wakes up.
 
 ---
 
@@ -42,6 +44,7 @@ TeamSync eliminates manual standup coordination in IT teams. Team members submit
 | Testing | JUnit 5, Mockito |
 | Documentation | Swagger UI (springdoc-openapi) |
 | Build Tool | Maven |
+| Deployment | Render (app), Neon (PostgreSQL) |
 
 ---
 
@@ -228,7 +231,7 @@ src/main/java/com/teamsync/teamsync/
 
 ## Upcoming Features
 
-- [ ] Integrated CD pipeline — Railway deploy gated on GitHub Actions CI passing
+- [ ] CD pipeline — Render deploy gated on GitHub Actions CI passing, matching LeaveSync's setup
 - [ ] Scheduled daily email reports (7pm) to TEAM_LEAD and MANAGER
 - [ ] PDF report generation
 
