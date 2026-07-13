@@ -7,6 +7,7 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,8 +16,15 @@ import java.util.List;
 @Configuration
 public class OpenApiConfig {
 
+    @Value("${teamsync.deployed-url}")
+    private String deployedUrl;
+
     @Bean
     public OpenAPI teamSyncOpenAPI() {
+        List<Server> servers = deployedUrl.isEmpty()
+                ? List.of(new Server().url("http://localhost:8080").description("Local development"))
+                : List.of(new Server().url(deployedUrl).description("Deployed (Render)"));
+
         return new OpenAPI()
                 .info(new Info()
                         .title("TeamSync API")
@@ -32,11 +40,9 @@ public class OpenApiConfig {
                         .version("1.0.0")
                         .contact(new Contact()
                                 .name("Nilay Bhaisare")
+                                .email("nilay.bhaisare@gmail.com")
                                 .url("https://github.com/NMB99/TeamSync")))
-                .servers(List.of(
-                        new Server().url("https://teamsync-api.up.railway.app").description("Deployed (Railway)"),
-                        new Server().url("http://localhost:8080").description("Local development")
-                ))
+                .servers(servers)
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
                 .components(new Components()
                         .addSecuritySchemes("bearerAuth",
